@@ -102,6 +102,10 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
 .fm-why-card-body { padding: 20px 22px 24px; }
 #fm-root .fm-why-card-body h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 600; color: #1a1a1a; line-height: 1.25; margin-bottom: 8px; letter-spacing: -0.005em; }
 .fm-why-card-body p { font-size: 14px; color: #666; line-height: 1.55; margin-bottom: 0; }
+/* Nov 28 2026 (Thomas): link under the grid. The page's secondary text link (.fm-cta-note a): 0.9rem, 600, underlined at 3px offset, colour transition; crimson because it sits on white. #fm-root prefix: the page reset #fm-root a { color: inherit; text-decoration: none } outranks a bare class. */
+.fm-why-more { text-align: center; font-size: 0.9rem; margin: 28px 0 0; }
+#fm-root .fm-why-more a { color: #D93A3A; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; transition: color 0.3s; }
+#fm-root .fm-why-more a:hover { color: #b82e2e; }
 
 /* ═══ GET STARTED ═══ */
 .fm-get-started { background: #f8f6f3; position: relative; overflow: hidden; padding: 48px 0; }
@@ -289,7 +293,8 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   .fm-hero-watermark { width: 70%; opacity: 0.12; }
   .fm-feature-row, .fm-feature-row.reverse { grid-template-columns: 1fr; direction: ltr; }
   .fm-milestone-content { grid-template-columns: 1fr; }
-  .fm-why-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Nov 28 2026: three cards, so the row of three holds down to 769px (was repeat(2, 1fr) for six). */
+  .fm-why-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .fm-schol { grid-template-columns: 240px 1fr; }
   .fm-schol-list { grid-template-columns: 1fr; }
   .fm-gs-steps { grid-template-columns: repeat(2, 1fr); }
@@ -319,8 +324,12 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   .fm-gs-step-body h3 { font-size: 0.9rem; }
   .fm-gs-step-body p { font-size: 0.8rem; }
   .fm-gs-bubbles { display: none; }
-  .fm-why-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  /* Nov 28 2026: three cards, so one column of the compact rows used at phone width, not two plus an orphan (was 1fr 1fr). */
+  .fm-why-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .fm-why-card { display: grid; grid-template-columns: 122px 1fr; }
+  .fm-why-card-img { aspect-ratio: auto; height: 100%; min-height: 124px; }
   .fm-why-card-body { padding: 14px 16px 16px; }
+  .fm-why-more { margin-top: 22px; }
   #fm-root .fm-why-card-body h3 { font-size: 16px; margin-bottom: 4px; }
   .fm-why-card-body p { font-size: 13px; }
   .fm-feature-row { gap: 24px; margin-bottom: 32px; }
@@ -493,7 +502,10 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   // ═══ WHY JOIN P3 ═══
   var whySection = document.createElement('section');
   whySection.className = 'fm-why-mentor fm-section';
-  whySection.innerHTML = `<div class="fm-container"><div class="fm-section-label">Why Join P3</div><h2 class="fm-section-heading">Everything you need to <em>launch your career</em></h2><p class="fm-section-sub">P3 isn't just an app. It's your personal career accelerator. Free forever for students.</p><div class="fm-why-grid"><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/new-mentor.jpeg" alt="A P3 mentor and student"></div><div class="fm-why-card-body"><h3>AI Smart Matching</h3><p>Matched to mentors by your goals, interests, and stage. You choose who guides you.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/hospital.jpeg" alt="A mentor recording a video answer"></div><div class="fm-why-card-body"><h3>Video Guidance</h3><p>Ask in text, get a personal 90-second video back from someone who has done it.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/224A1273_Original.jpg" alt="P3 scholarship winners"></div><div class="fm-why-card-body"><h3>Monthly Scholarships</h3><p>Nearly $100,000 awarded since 2018. Be an active mentee and apply each month.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/1760104448089.jpeg" alt="Students at a P3 career event"></div><div class="fm-why-card-body"><h3>Career Opportunities</h3><p>Curated internships, jobs, and resources across STEM, finance, law, business, and more.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Student-Page-Redesign/milestones-artwork.webp" alt="The Milestones climb in the P3 app" class="ascent"></div><div class="fm-why-card-body"><h3>Milestone Pathways</h3><p>Check off real milestones, from campus visits to your first job. Stay focused, stay visible.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Student-Page-Redesign/Copy%20of%20IMG_1719.jpg" alt="A student watching a mentor video"></div><div class="fm-why-card-body"><h3>Video Library</h3><p>A curated feed of career advice from mentors in healthcare, tech, business, and more.</p></div></div></div></div>`;
+  /* Hidden Nov 28 2026 (Thomas): the AI Smart Matching, Milestone Pathways and Video Library cards carry hidden +
+     display:none, hidden rather than deleted so they return in one edit (drop the attribute on each card, and the
+     one-row-of-three grid rules marked Nov 28 2026 in the CSS). The "See everything on the platform" link is new. */
+  whySection.innerHTML = `<div class="fm-container"><div class="fm-section-label">Why Join P3</div><h2 class="fm-section-heading">Everything you need to <em>launch your career</em></h2><p class="fm-section-sub">P3 isn't just an app. It's your personal career accelerator. Free forever for students.</p><div class="fm-why-grid"><div class="fm-why-card" hidden style="display:none"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/new-mentor.jpeg" alt="A P3 mentor and student"></div><div class="fm-why-card-body"><h3>AI Smart Matching</h3><p>Matched to mentors by your goals, interests, and stage. You choose who guides you.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/hospital.jpeg" alt="A mentor recording a video answer"></div><div class="fm-why-card-body"><h3>Video Guidance</h3><p>Ask in text, get a personal 90-second video back from someone who has done it.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/224A1273_Original.jpg" alt="P3 scholarship winners"></div><div class="fm-why-card-body"><h3>Monthly Scholarships</h3><p>Nearly $100,000 awarded since 2018. Be an active mentee and apply each month.</p></div></div><div class="fm-why-card"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Mentor-Page-Redesign/1760104448089.jpeg" alt="Students at a P3 career event"></div><div class="fm-why-card-body"><h3>Career Opportunities</h3><p>Curated internships, jobs, and resources across STEM, finance, law, business, and more.</p></div></div><div class="fm-why-card" hidden style="display:none"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Student-Page-Redesign/milestones-artwork.webp" alt="The Milestones climb in the P3 app" class="ascent"></div><div class="fm-why-card-body"><h3>Milestone Pathways</h3><p>Check off real milestones, from campus visits to your first job. Stay focused, stay visible.</p></div></div><div class="fm-why-card" hidden style="display:none"><div class="fm-why-card-img"><img src="https://tparis7.github.io/Student-Page-Redesign/Copy%20of%20IMG_1719.jpg" alt="A student watching a mentor video"></div><div class="fm-why-card-body"><h3>Video Library</h3><p>A curated feed of career advice from mentors in healthcare, tech, business, and more.</p></div></div></div><p class="fm-why-more"><a href="https://www.pulseofp3.org/platform">See everything on the platform &rarr;</a></p></div>`;
   root.appendChild(whySection);
 
   // ═══ GET STARTED ═══
@@ -507,6 +519,9 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   var features = document.createElement('section');
   features.className = 'fm-features';
   features.id = 'fm-features';
+  /* Hidden Nov 28 2026 (Thomas): hidden rather than deleted, so it returns in one edit (remove the next two lines). */
+  features.setAttribute('hidden', '');
+  features.setAttribute('style', 'display:none');
   features.innerHTML = `<div class="fm-container"><div style="text-align:center; margin-bottom: 40px;"><div class="fm-section-label">Student Features</div><h2 class="fm-section-heading">Built for students. <em>Designed for your success.</em></h2><p class="fm-section-sub" style="margin:0 auto">Everything you need to connect, learn, and grow, right from your phone.</p></div><div class="fm-feature-row reverse"><div class="fm-feature-visual"><img src="https://tparis7.github.io/Mentor-Page-Redesign/Video%20collage.jpeg" alt="Video Guidance"></div><div class="fm-feature-text"><div class="fm-section-label">Video Guidance</div><h3>Get real answers from real professionals</h3><p>Submit questions to your matched mentors and receive authentic 90-second video responses.</p><ul class="fm-feature-list"><li>Text questions, video answers: async and on your schedule</li><li>100+ discussion topics with conversation starters</li><li>Responses added to the public Community feed for all students</li></ul></div></div><div class="fm-feature-row"><div class="fm-feature-visual"><img src="https://tparis7.github.io/Mentor-Page-Redesign/iPhone%20Mockup%20hand.jpg" alt="Career Resources"></div><div class="fm-feature-text"><div class="fm-section-label">Career Resources</div><h3>Opportunities curated just for you</h3><p>From internships and jobs to college readiness guides and scholarships, P3 puts career resources at your fingertips.</p><ul class="fm-feature-list"><li>Internships, jobs, and volunteer opportunities</li><li>College readiness resources and application guides</li><li>Monthly P3 scholarship, with nearly $100K awarded since 2018</li></ul></div></div></div>`;
   root.appendChild(features);
 
