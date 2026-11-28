@@ -532,6 +532,9 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   // ═══ CTA ═══
   var cta = document.createElement('section');
   cta.className = 'fm-cta-section';
+  /* Hidden Nov 28 2026 (Thomas): hidden rather than deleted, so it returns in one edit (remove the next two lines). */
+  cta.setAttribute('hidden', '');
+  cta.setAttribute('style', 'display:none');
   cta.innerHTML = `<div class="fm-container"><h2>Your next chapter starts <em style="font-style:normal;color:#ff6b6b">here.</em></h2><p>Find a mentor who believes in your potential, unlock scholarships, and build the career you deserve. It all starts with the free P3 app.</p><div class="fm-cta-badges"><a href="https://apps.apple.com/us/app/p3-pulse-of-perseverance/id6478132244" target="_blank" rel="noopener"><img src="https://cdn.prod.website-files.com/69b02f65f0068e9fb16f09f7/69b02f65f0068e9fb16f0ddf_ios%20badge.svg" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.P3.prod" target="_blank" rel="noopener"><img src="https://cdn.prod.website-files.com/69b02f65f0068e9fb16f09f7/69b02f65f0068e9fb16f0de0_android%20badge.svg" alt="Get it on Google Play"></a></div><p class="fm-cta-note">Prefer the big screen? <a href="https://www.pulseofp3.org/platform">Explore the Web App &rarr;</a></p></div>`;
   root.appendChild(cta);
 
