@@ -183,6 +183,9 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
 .fm-mi2-list li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.85); margin: 0; padding: 0; }
 .fm-mi2-list li svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2.5px; color: #D93A3A; }
 .fm-mi2-list li strong { font-weight: 600; color: inherit; }
+/* Phones and small tablets: a shorter line per bullet, so each fits on one line (Thomas, Nov 29 2026) */
+.fm-mi2-list li .fm-mi2-short { display: none; }
+@media (max-width: 768px) { .fm-mi2-list li .fm-mi2-long { display: none; } .fm-mi2-list li .fm-mi2-short { display: inline; } }
 .fm-mi2-btn { display: inline-flex; align-items: center; gap: 9px; background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); padding: 12px 26px; border-radius: 100px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.3s; }
 .fm-mi2-btn:hover { border-color: #D93A3A; color: #fff; background: rgba(217,58,58,0.18); transform: translateY(-2px); }
 .fm-browser { border-radius: 12px; overflow: hidden; background: #16161a; box-shadow: 0 24px 70px rgba(20,5,16,0.35), 0 4px 18px rgba(20,5,16,0.18); border: 1px solid rgba(255,255,255,0.06); }
@@ -529,7 +532,7 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   var milestones = document.createElement('section');
   milestones.className = 'fm-milestones';
   milestones.id = 'fm-milestones';
-  milestones.innerHTML = `<div class="fm-container"><div class="fm-mi2-grid"><div class="fm-mi2-copy"><div class="fm-section-label">Pathway Milestones</div><h2 class="fm-section-heading">Achieve Your <em>Milestones.</em></h2><p class="fm-mi2-lede">The Mentee Milestone Framework turns the long climb to opportunity into a clear pathway, from high school to first job.</p><ul class="fm-mi2-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Guided pathways</strong> with checkpoints you can act on</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Progress at a glance:</strong> see how far you&#39;ve come, and what&#39;s next</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Synced everywhere:</strong> one journey across app and web</span></li></ul><a href="https://www.pulseofp3.org/platform" class="fm-mi2-btn">Explore the Web App <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><div class="fm-mi2-visual"><div class="fm-browser"><div class="fm-browser-bar"><div class="fm-browser-dots"><span></span><span></span><span></span></div><div class="fm-browser-url">platform.pulseofp3.org/milestones</div></div><img src="https://tparis7.github.io/Platform-Page/shots/milestones-crop.webp?v=20260708a" alt="Milestones: the full pathway journey on one screen" loading="lazy"></div></div></div></div>`;
+  milestones.innerHTML = `<div class="fm-container"><div class="fm-mi2-grid"><div class="fm-mi2-copy"><div class="fm-section-label">Pathway Milestones</div><h2 class="fm-section-heading">Achieve Your <em>Milestones.</em></h2><p class="fm-mi2-lede">The Mentee Milestone Framework turns the long climb to opportunity into a clear pathway, from high school to first job.</p><ul class="fm-mi2-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="fm-mi2-long"><strong>Guided pathways</strong> with checkpoints you can act on</span><span class="fm-mi2-short"><strong>Guided pathways</strong> with clear checkpoints</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="fm-mi2-long"><strong>Progress at a glance:</strong> see how far you&#39;ve come, and what&#39;s next</span><span class="fm-mi2-short"><strong>Progress at a glance:</strong> see what&#39;s next</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="fm-mi2-long"><strong>Synced everywhere:</strong> one journey across app and web</span><span class="fm-mi2-short"><strong>Synced everywhere:</strong> app and web</span></li></ul><a href="https://www.pulseofp3.org/platform" class="fm-mi2-btn">Explore the Web App <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><div class="fm-mi2-visual"><div class="fm-browser"><div class="fm-browser-bar"><div class="fm-browser-dots"><span></span><span></span><span></span></div><div class="fm-browser-url">platform.pulseofp3.org/milestones</div></div><img src="https://tparis7.github.io/Platform-Page/shots/milestones-crop.webp?v=20260708a" alt="Milestones: the full pathway journey on one screen" loading="lazy"></div></div></div></div>`;
   root.appendChild(milestones);
 
   // ═══ DUAL CARDS ═══
@@ -821,6 +824,36 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
     '}';
   var st = document.createElement('style');
   st.id = 'p3-nav-wide';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+})();
+/* p3-phone v1 (Nov 29 2026). Source: Website Folder/site-chrome/phone.js, applied with rail.js, navwide.js and
+   seasonal-strip/strip.js by apply-rail.py (inside the p3-rail block of the nine public-page bundles).
+   Phones and small tablets: a page's pair of call-to-action buttons sits side by side instead of stacked
+   (Thomas, Nov 29 2026: "most pages ... except for the home page"). Each pair is named by its page's own row
+   class, so the homepage (not listed) keeps its stacked buttons. The rules carry !important because the pages
+   stack these rows with their own, sometimes id-scoped, rules; nothing outside these rows is touched.
+   Labels never wrap: the buttons share the row equally while their labels fit, and a longer label takes the
+   room it needs. */
+(function () {
+  if (window.__p3Phone) return;
+  window.__p3Phone = 1;
+  var ROWS = [
+    '.fm-hero-buttons',          // /for-students, /for-mentors: hero
+    '#ab-root .ab-hero-buttons', // /about: hero
+    '#ab-root .cta-buttons',     // /about: closing call to action
+    '.sch-hero-buttons',         // /scholarships: hero
+    '.wa-hero-cta-row',          // /platform: hero
+    '#dn-root .dn-hero-actions'  // /donate: hero
+  ];
+  var row = ROWS.map(function (r) { return 'html body ' + r; }).join(', ');
+  var btn = ROWS.map(function (r) { return 'html body ' + r + ' > a, html body ' + r + ' > button'; }).join(', ');
+  var css = '@media (max-width: 768px) {' +
+    row + ' { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: stretch !important; justify-content: center !important; gap: 10px !important; width: 100% !important; max-width: 440px !important; margin-left: auto !important; margin-right: auto !important; }' +
+    btn + ' { flex: 1 1 0 !important; min-width: max-content !important; width: auto !important; margin: 0 !important; padding-left: 14px !important; padding-right: 14px !important; font-size: clamp(12.5px, 3.6vw, 14px) !important; white-space: nowrap !important; justify-content: center !important; text-align: center !important; }' +
+    '}';
+  var st = document.createElement('style');
+  st.id = 'p3-phone';
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 })();
