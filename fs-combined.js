@@ -206,9 +206,9 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
    carries its own heading rather than a section header above it, and the four
    conditions sit in a 2x2 grid instead of a stacked list. */
 .fm-dual-cards { background: #fff; padding: 40px 0; }
-.fm-schol { display: grid; grid-template-columns: 320px 1fr; gap: 0; background: #FAF7F4; border-radius: 20px; overflow: hidden; align-items: stretch; max-width: 1060px; margin: 0 auto; }
+.fm-schol { display: grid; grid-template-columns: 420px 1fr; gap: 0; background: #FAF7F4; border-radius: 20px; overflow: hidden; align-items: stretch; max-width: 1060px; margin: 0 auto; }
 .fm-schol-visual { position: relative; overflow: hidden; background: #F0EBE5; }
-.fm-schol-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.fm-schol-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 36% 0%; }
 .fm-schol-body { padding: 28px 32px; }
 .fm-schol-body .fm-section-label { margin-bottom: 10px; }
 #fm-root .fm-schol-body h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.55rem; font-weight: 600; color: #1a1a1a; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 8px; }
@@ -298,7 +298,7 @@ body.fm-active { background: #fff; margin:0; padding:0; opacity:1 !important; }
   .fm-milestone-content { grid-template-columns: 1fr; }
   /* Nov 28 2026: three cards, so the row of three holds down to 769px (was repeat(2, 1fr) for six). */
   .fm-why-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .fm-schol { grid-template-columns: 240px 1fr; }
+  .fm-schol { grid-template-columns: 320px 1fr; }
   .fm-schol-list { grid-template-columns: 1fr; }
   .fm-gs-steps { grid-template-columns: repeat(2, 1fr); }
 }
